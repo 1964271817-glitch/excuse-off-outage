@@ -15,6 +15,10 @@ if (EXCUSE.trim().length === 0) {
 if (EXCUSE.includes("\n") || EXCUSE.includes("\r")) {
   throw new Error("excuse must be a single line");
 }
+// Judge criterion 2: the excuse must name a recognisable piece of production.
+if (!/production|prod/i.test(EXCUSE)) {
+  throw new Error("excuse must name a piece of production");
+}
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outPath, EXCUSE, "utf8");
